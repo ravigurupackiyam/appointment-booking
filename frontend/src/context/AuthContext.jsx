@@ -4,15 +4,21 @@ import client, { tokenStore } from '../api/client';
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
+    const [user, setUser] = useState(null);
+    const loadUser = async (token) => {
+        tokenStore.set(token);
+        const { data } = await client.get('/auth/me');
+        setUser(data);
+        return data;
+    }
 
     const register = async (form) => {
-        
         const { data } = await client.post('/auth/register', form);
-        console.log(data);
+        return loadUser(data.token);
     };
 
     return (
-        <AuthContext.Provider value={{register}}>
+        <AuthContext.Provider value={{ register }}>
             {children}
         </AuthContext.Provider>
     );
