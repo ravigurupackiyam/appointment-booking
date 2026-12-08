@@ -17,8 +17,13 @@ export function AuthProvider({ children }) {
         return loadUser(data.token);
     };
 
+    const login = async (email, password) => {
+        const { data } = await client.post('/auth/login', { email, password });
+        return loadUser(data.token);
+    }
+
     return (
-        <AuthContext.Provider value={{ register }}>
+        <AuthContext.Provider value={{ register, login }}>
             {children}
         </AuthContext.Provider>
     );

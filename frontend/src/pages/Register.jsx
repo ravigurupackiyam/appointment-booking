@@ -1,6 +1,7 @@
 import React from 'react'
 import { useState } from "react"
 import FormField from '../components/FormField';
+import { getErrors } from '../api/client';
 import { Link, useNavigate } from 'react-router-dom';
 import { homePathFor, useAuth } from '../context/AuthContext';
 
@@ -25,18 +26,16 @@ function Register() {
         setSubmitting(true);
         setErrors({ message: '', fields: {} });
 
-        console.log(form);
         try {
             const user = await register(form);
+            navigate(homePathFor(user), { replace: true });
         }
-        catch {
-
+        catch (err){
+            setErrors(getErrors(err));
         }
         finally {
             setSubmitting(false);
         }
-        console.log(123);
-        return;
     }
     return (
         <div className="card auth-card">

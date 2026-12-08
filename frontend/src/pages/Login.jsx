@@ -1,18 +1,34 @@
 import { useState } from "react"
 import FormField from '../components/FormField';
+import { getErrors } from '../api/client';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { homePathFor, useAuth } from '../context/AuthContext';
 
 export default function Login() {
+    const { login } = useAuth();
+    const navigate = useNavigate();
+    const location = useLocation();
+
     const [form, setForm] = useState({ email: '', password: '' });
     const [errors, setErrors] = useState({ message: '', fields: {} });
     const [submitting, setSubmitting] = useState(false);
 
-    const set = (key) => (e) => {
-        console.log(key, e);
-    }
+    const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-    const handleSubmit = () => {
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (submitting) return;
 
+        setSubmitting(true);
+        setErrors({ message: '', fields: {} });
+        try {
+            const user = await login(form.email, form.password);
+            navigate(location.state?.from?.pathname || homePathFor(user), { replace: true });
+        } catch (err) {
+            setErrors(getErrors(err));
+        } finally {
+            setSubmitting(false);
+        }
     }
     return (
         <div className="card auth-card">
