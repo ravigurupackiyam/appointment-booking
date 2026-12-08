@@ -22,8 +22,12 @@ export function AuthProvider({ children }) {
         return loadUser(data.token);
     }
 
+    const logout = () => {
+
+    }
+
     return (
-        <AuthContext.Provider value={{ register, login }}>
+        <AuthContext.Provider value={{ register, login, user, logout }}>
             {children}
         </AuthContext.Provider>
     );
