@@ -22,8 +22,10 @@ export function AuthProvider({ children }) {
         return loadUser(data.token);
     }
 
-    const logout = () => {
-
+    const logout = async () => {
+        await client.post('/auth/logout');
+        tokenStore.clear();
+        setUser(null);
     }
 
     return (

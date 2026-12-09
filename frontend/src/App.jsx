@@ -6,6 +6,8 @@ import Layout from './components/Layout';
 import GuestRoute from './components/GuestRoute';
 import ProtectedRoute from './components/ProtectedRoute';
 import Placeholder from './pages/Placeholder';
+import Providers from './pages/Providers';
+import ProviderDetail from './pages/ProviderDetail';
 import Home from './pages/Home';
 import './App.css'
 
@@ -19,7 +21,7 @@ function App() {
         <Route path="login" element={<GuestRoute><Login /></GuestRoute>} />
         <Route path="register" element={<GuestRoute><Register /></GuestRoute>} />
 
-        <Route path="providers" element={<Placeholder title="Find a provider" />} />
+        <Route path="providers" element={<Providers />} />
         <Route path="providers/:id" element={<Placeholder title="Provider" />} />
 
         <Route path="appointments"
