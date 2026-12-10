@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Route, Routes } from 'react-router-dom';
+import { Route, Routes, Outlet } from 'react-router-dom';
 import Login from './pages/Login';
 import Register from './pages/Register';
 import Layout from './components/Layout';
@@ -7,7 +7,12 @@ import GuestRoute from './components/GuestRoute';
 import ProtectedRoute from './components/ProtectedRoute';
 import Placeholder from './pages/Placeholder';
 import Providers from './pages/Providers';
-import ProviderDetail from './pages/ProviderDetail';
+import ProviderProfile from './pages/provider/ProviderProfile';
+import Dashboard from './pages/provider/Dashboard';
+import ProviderServices from './pages/provider/ProviderServices';
+import ProviderAvailability from './pages/provider/ProviderAvailability';
+import ProviderAppointments from './pages/provider/ProviderAppointments';
+import RequireProviderProfile from './components/RequireProviderProfile';
 import Home from './pages/Home';
 import './App.css'
 
@@ -32,11 +37,14 @@ function App() {
           }
         />
 
-        <Route path="provider">
-          <Route index element={<ProtectedRoute role="provider"><Placeholder title="Dashboard" /></ProtectedRoute>} />
-          <Route path="services" element={<ProtectedRoute role="provider"><Placeholder title="Services" /></ProtectedRoute>} />
-          <Route path="availability" element={<ProtectedRoute role="provider"><Placeholder title="Availability" /></ProtectedRoute>} />
-          <Route path="appointments" element={<ProtectedRoute role="provider"><Placeholder title="Appointments" /></ProtectedRoute>} />
+        <Route path="provider" element={<ProtectedRoute role="provider"><Outlet /></ProtectedRoute>}>
+          <Route path="profile" element={<ProviderProfile />} />
+          <Route element={<RequireProviderProfile><Outlet /></RequireProviderProfile>}>
+            <Route index element={<Dashboard />} />
+            <Route path="services" element={<ProviderServices />} />
+            <Route path="availability" element={<ProviderAvailability />} />
+            <Route path="appointments" element={<ProviderAppointments />} />
+          </Route>
         </Route>
 
         <Route path="*" element={<Placeholder title="Page not found" />} />

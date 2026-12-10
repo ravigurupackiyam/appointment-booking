@@ -28,8 +28,14 @@ export function AuthProvider({ children }) {
         setUser(null);
     }
 
+    const refreshUser = useCallback(async () => {
+        const { data } = await client.get('/auth/me');
+        setUser(data);
+        return data;
+    }, []);
+
     return (
-        <AuthContext.Provider value={{ register, login, user, logout }}>
+        <AuthContext.Provider value={{ register, login, user, logout, refreshUser }}>
             {children}
         </AuthContext.Provider>
     );

@@ -17,10 +17,11 @@ export default function Layout() {
                 <nav className="nav-links">
                     {user?.role === 'provider' ? (
                         <>
-                            <NavLink to="/provider">Dashboard</NavLink>
+                            <NavLink to="/provider" end>Dashboard</NavLink>
                             <NavLink to="/provider/services">Services</NavLink>
                             <NavLink to="/provider/availability">Availability</NavLink>
                             <NavLink to="/provider/appointments">Appointments</NavLink>
+                            <NavLink to="/provider/profile">Profile</NavLink>
                         </>
                     ) : (
                         <>
