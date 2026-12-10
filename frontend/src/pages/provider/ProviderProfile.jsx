@@ -28,10 +28,32 @@ export default function ProviderProfile() {
     };
 
     const zones = TIMEZONES.includes(form.timezone) ? TIMEZONES : [form.timezone, ...TIMEZONES];
-    const timezoneChanged = !isNew && form.timezone !== existing.timezone;
+    const timezoneChanged = !isNew && form.timezone !== existing?.timezone;
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (saving) return;
+
+        setSaving(true);
+        setSaved(false);
+        setErrors({ message: '', fields: {} });
+        try {
+            if (isNew) {
+                await client.post('/provider/profile', form);
+                await refreshUser();
+                navigate('/provider', { replace: true });
+            }
+            else {
+                await client.put('/provider/profile', form);
+                await refreshUser();
+                setSaved(true);
+            }
+        } catch (err) {
+            setErrors(getErrors(err));
+        } finally {
+            setSaving(false);
+        }
+
     }
     return (
         <div className="card narrow">
